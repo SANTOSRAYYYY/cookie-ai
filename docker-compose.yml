@@ -1,0 +1,29 @@
+services:
+  app:
+    build: .
+    env_file:
+      - .env
+    environment:
+      AI_KITCHEN_HOST: 0.0.0.0
+      AI_KITCHEN_DB: /data/ai_kitchen.db
+      AI_KITCHEN_BACKUP_DIR: /data/backups
+    volumes:
+      - kitchen-data:/data
+    expose:
+      - "8767"
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:1.27-alpine
+    depends_on:
+      - app
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./deploy/certs:/etc/nginx/certs:ro
+    restart: unless-stopped
+
+volumes:
+  kitchen-data:

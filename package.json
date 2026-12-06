@@ -1,0 +1,14 @@
+{
+  "name": "ai-kitchen",
+  "version": "1.0.5",
+  "private": true,
+  "type": "module",
+  "description": "AI小灶 · 做饭管家",
+  "scripts": {
+    "test": "node test/run.mjs && python3 test/api_test.py",
+    "start": "python3 server.py",
+    "check": "node -e \"const fs=require('fs');const files=[...fs.readdirSync('js').filter(f=>f.endsWith('.js')).map(f=>'js/'+f),...fs.readdirSync('js/views').filter(f=>f.endsWith('.js')).map(f=>'js/views/'+f)];require('child_process').execFileSync(process.execPath,['--check',files[0]]);files.forEach(f=>require('child_process').execFileSync(process.execPath,['--check',f],{stdio:'inherit'}));console.log('syntax ok:',files.length,'files')\"",
+    "test:unit": "node test/run.mjs",
+    "test:api": "python3 test/api_test.py"
+  }
+}

@@ -1,0 +1,22 @@
+# 密钥与服务端私有文件
+apikey.txt
+.env
+*.pem
+*.key
+ai_kitchen.db
+ai_kitchen.db-wal
+ai_kitchen.db-shm
+backups/
+*.jsonl
+
+# Python 缓存
+__pycache__/
+*.pyc
+
+# 测试产物
+testdata/
+*.log
+
+# 系统
+.DS_Store
+Thumbs.db

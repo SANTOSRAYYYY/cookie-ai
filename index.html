@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f2ea">
+  <title>AI小灶 · 做饭管家</title>
+  <script>
+    // 首屏前先定主题，避免深色模式闪白
+    try {
+      var raw = localStorage.getItem('ai_kitchen_v1');
+      var saved = raw ? JSON.parse(raw) : null;
+      var mode = (saved && saved.settings && saved.settings.theme) || 'auto';
+      var dark = mode === 'dark' || (mode === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.content = dark ? '#111713' : '#f5f2ea';
+    } catch (e) { /* 隐私模式等 */ }
+  </script>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css?v=27">
+</head>
+<body>
+  <div id="app">
+    <div id="screen"></div>
+
+    <nav id="tabbar" aria-label="主导航">
+      <button data-act="tab" data-arg="home"><span class="tab-ic" data-icon="house"></span><span>厨房</span></button>
+      <button data-act="tab" data-arg="cook"><span class="tab-ic" data-icon="chef-hat"></span><span>做饭</span></button>
+      <button data-act="tab" data-arg="records"><span class="tab-ic" data-icon="piggy-bank"></span><span>省钱</span></button>
+      <button data-act="tab" data-arg="settings"><span class="tab-ic" data-icon="settings"></span><span>我的</span></button>
+    </nav>
+
+    <!-- 底部弹层 / 轻提示 / 拍照输入 -->
+    <button id="backtop" aria-label="回到顶部" title="回到顶部"><span data-icon="arrow-up"></span></button>
+
+    <div id="sheet"></div>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <input type="file" id="file-input" accept="image/*" capture="environment" hidden>
+    <input type="file" id="data-file" accept="application/json,.json" hidden>
+  </div>
+
+  <script type="module" src="js/app.js?v=27"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+.git
+.env
+apikey.txt
+ai_kitchen.db
+ai_kitchen.db-wal
+ai_kitchen.db-shm
+backups
+__pycache__
+*.pyc
+testdata
+*.pem
+*.key

@@ -1,0 +1,2 @@
+# Web Push 与支付宝 RSA2 需要。其余服务器代码只用标准库。
+cryptography>=41,<47
